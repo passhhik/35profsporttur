@@ -20,7 +20,7 @@ a{color:inherit}
 .hero-stage{height:var(--stage-h);position:sticky;top:min(0px,calc(100svh - var(--stage-h)));isolation:isolate}
 .hero-clip{position:absolute;inset:0;overflow:hidden;background:var(--paper);pointer-events:auto}
 .memories{position:absolute;inset:0}
-.orb-slot{position:absolute;left:var(--orb-left);top:var(--orb-top);width:24%;aspect-ratio:1}
+.orb-slot{position:absolute;left:var(--orb-left);top:var(--orb-top);width:var(--orb-size,24%);aspect-ratio:1}
 .orb-slot.is-flown{visibility:hidden}
 .hero-stage.is-outside .orb-float,.orb-slot.is-flown .orb-float{animation-play-state:paused}
 .orb-float {
@@ -84,19 +84,25 @@ a{color:inherit}
 @media(min-width:741px) and (hover:hover){
  .intro{--stage-h:min(100svh,clamp(540px,53.889vw,1080px))}
  .memories{
-   --orb-size:min(24vw,max(120px,calc((var(--stage-h) - var(--header-height) - 24px) / .66)));
+   --caption-safe-top:calc(var(--header-height) - var(--header-bottom-padding,0px));
+   --orb-area-height:calc(var(--stage-h) - var(--caption-safe-top));
+   --orb-size:min(21vw,340px,max(24px,calc(var(--orb-area-height) * .385 - 7px)));
    --orb-radius:calc(var(--orb-size) / 2);
    --caption-edge-x:calc(min(154.5px,var(--orb-size) * .44705) + 8px);
    --caption-edge-y:calc(min(114px,var(--orb-size) * .33) + 12px);
-   --caption-safe-top:calc(var(--header-height) - var(--header-bottom-padding,0px));
  }
- /* Position the whole orb once, leaving room for its centered caption and levitation. */
+ /* Stagger the centers below the header with room for captions and levitation. */
  .orb-slot{
-   width:var(--orb-size);
-   left:calc(clamp(var(--caption-edge-x),var(--orb-left) + var(--orb-radius),100% - var(--caption-edge-x)) - var(--orb-radius));
-   top:calc(clamp(var(--caption-safe-top) + var(--caption-edge-y),var(--orb-top) + var(--orb-radius),100% - var(--caption-edge-y)) - var(--orb-radius));
+   --orb-center-y:calc(var(--caption-safe-top) + var(--orb-area-height) * var(--orb-row));
+   left:calc(clamp(var(--caption-edge-x),var(--orb-center-x),100% - var(--caption-edge-x)) - var(--orb-radius));
+   top:calc(clamp(var(--caption-safe-top) + var(--caption-edge-y),var(--orb-center-y),100% - var(--caption-edge-y)) - var(--orb-radius));
  }
- .orb-podium{--orb-left:64%;--caption-edge-y:calc(min(99px,var(--orb-size) * .287) + 12px)}
+ .orb-group{--orb-center-x:13%;--orb-row:.17}
+ .orb-archive{--orb-center-x:14.5%;--orb-row:.60}
+ .orb-flowers{--orb-center-x:34.9%;--orb-row:.86}
+ .orb-podium{--orb-center-x:73%;--orb-row:.16;--caption-edge-y:calc(min(99px,var(--orb-size) * .287) + 12px)}
+ .orb-award{--orb-center-x:92%;--orb-row:.445}
+ .orb-team{--orb-center-x:79.8%;--orb-row:.81}
 }
 @media(min-width:1121px){.memories{--header-bottom-padding:clamp(16px,1.667vw,32px)}}
 .forum-header{position:fixed;inset:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:clamp(16px,1.667vw,32px) 2.778%;isolation:isolate;z-index:20}
@@ -156,7 +162,7 @@ a{color:inherit}
 }
 @media(max-width:740px){
  .forum-header{padding:calc(14px + env(safe-area-inset-top,0px)) max(5%,env(safe-area-inset-right,0px)) 14px max(5%,env(safe-area-inset-left,0px))}.brand img{width:140px}
- .orb-slot{width:clamp(110px,29vw,175px)}
+ .memories{--orb-preferred-size:clamp(110px,29vw,175px)}
  .orb-group{left:-4%;top:12%}.orb-podium{left:67%;top:8%}.orb-team{left:75%;top:68%}
  .orb-archive{left:-8%;top:63%}.orb-award{left:87%;top:29%}.orb-flowers{left:39%;top:78%}
  .hero-copy{top:30%;width:89%}
@@ -171,6 +177,7 @@ a{color:inherit}
  .has-motion .intro{height:calc(var(--stage-h) + clamp(360px,calc(var(--stage-h) * .94),780px))}
  .has-motion .hero-stage{top:0}
  .has-motion .intro + #history{translate:none;scroll-margin-top:0}
+ .memories{--orb-size:min(var(--orb-preferred-size,24vw),34vw,calc(var(--stage-h) * .25))}
  .memories,.orb-float{pointer-events:none}
  .orb-float::before,.orb-caption{display:none}
  .orb-float{container-type:normal;animation:none}
