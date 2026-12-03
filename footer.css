@@ -55,7 +55,6 @@
 .footer-person h3 { margin: 0; font: 700 16px/1.4 Manrope, Arial, sans-serif; }
 .forum-footer .footer-contact-name { margin-top: 2px; }
 .footer-person .footer-actions { margin-top: 0; }
-.forum-footer .footer-person .footer-note { font-size: 14px; }
 .forum-footer .footer-note { color: #6f675f; }
 .footer-social .footer-note { margin-top: 5px; }
 .footer-actions, .footer-social-links {
@@ -78,6 +77,7 @@
   font: 600 16px/1.2 Manrope, Arial, sans-serif;
   text-decoration: none;
 }
+.footer-actions a.footer-phone { padding-inline: 17px; white-space: nowrap; }
 .footer-actions a:hover { background: #49403a; }
 .footer-actions .footer-action-outline { color: #242625; background: transparent; }
 .footer-actions .footer-action-outline:hover { background: rgba(41,34,30,.07); }

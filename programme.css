@@ -128,10 +128,13 @@
   right: -5px;
 }
 .programme-location {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
   max-width: 100%;
   margin-bottom: 10px;
-  padding: 5px 10px;
+  padding: 0 10px;
   border-radius: 66px;
   background: var(--programme-surface);
   transition: background-color .18s ease;
@@ -139,6 +142,10 @@
   text-decoration: none;
   font: 500 16px/1.4 "Manrope", sans-serif;
 }
+/* A two-line venue fits inside the same height as a single-line venue. */
+.programme-location .chip-copy { flex: 0 1 auto; min-width: 0; }
+.programme-location .chip-copy::before { display: block; line-height: 1; }
+.programme-location .chip-copy > span { line-height: 1.2; }
 .programme-location:hover, a.programme-location:focus-visible {
   text-decoration: none;
   background-color: rgb(41 34 30 / 9%);
@@ -180,7 +187,7 @@
   .programme-date { font-size: clamp(20px, 5.65vw, 32px); }
   .programme-row { grid-template-columns: 91px 1fr; gap: 13px; }
   .programme-time { font-size: 14px; text-align: left; }
-  .programme-location { font-size: 14px; margin-bottom: 8px; padding: 4px 9px; }
+  .programme-location { font-size: 14px; margin-bottom: 8px; padding-inline: 9px; }
   .programme-details h3 { font-size: 18px; }
   .programme-details p { font-size: 16px; }
 }

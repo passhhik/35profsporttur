@@ -17,9 +17,13 @@ a{color:inherit}
 .intro {
   display: grid;
   grid-template-rows: 1fr auto;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  --hero-bottom: max(clamp(22px, 3vw, 45px), env(safe-area-inset-bottom, 0px));
   min-height: clamp(590px, 85svh, 920px);
   gap: clamp(30px, 4svh, 52px);
-  padding: calc(var(--header-height) + 18px) 0 max(clamp(22px, 3vw, 45px), env(safe-area-inset-bottom, 0px));
+  padding: calc(var(--header-height) + 18px) 0 var(--hero-bottom);
 }
 .forum-header{position:fixed;inset:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:clamp(16px,1.667vw,32px) 2.778%;isolation:isolate;z-index:20}
 .forum-header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("assets/header-surface.png") center/100% 100%}
@@ -44,15 +48,45 @@ a{color:inherit}
 .hero-copy {
   align-self: center;
   justify-self: center;
-  width: min(calc(100% - 32px), 700px);
+  position: relative;
+  z-index: 1;
+  width: min(45vw, 720px);
   text-align: center;
 }
 .hero-copy>*{margin:0}
 .forum-date{font-size:clamp(1rem,1.389vw,1.5rem);font-weight:700;line-height:1.4;color:rgb(41 34 30 / .8)}
+.forum-date { display: flex; justify-content: center; align-items: baseline; gap: .55em; }
+.forum-place::before { content: "·"; margin-inline-end: .55em; }
 .hero-copy h1{margin:.584vw 0;font:500 clamp(3.1rem,5vw,6.25rem)/1 "Cormorant Garamond",Georgia,serif;text-transform:uppercase;letter-spacing:normal}
 .forum-deck{margin-inline:auto;font-weight:500;color:var(--muted);line-height:1.4;font-size:clamp(.875rem,1.111vw,1.2rem)}
 .hero-copy .hero-actions{margin-top:clamp(20px,2.083vw,42px);gap:20px}
+.hero-visuals {
+  position: absolute;
+  inset: var(--header-height) 0 calc(var(--hero-bottom) + 4.6vw);
+  pointer-events: none;
+}
+.hero-visuals img { position: absolute; display: block; }
+.hero-anniversary {
+  right: 0;
+  top: 4%;
+  width: min(29vw, 550px);
+  height: 84%;
+  opacity: .59;
+  object-fit: contain;
+  object-position: right center;
+}
+.hero-portrait {
+  left: 0;
+  bottom: 0;
+  width: min(29vw, 520px);
+  height: 100%;
+  object-fit: contain;
+  object-position: left bottom;
+  -webkit-mask-image: linear-gradient(#000 67%, transparent);
+  mask-image: linear-gradient(#000 67%, transparent);
+}
 .word-window {
+  position: relative;
   display: flex;
   justify-content: center;
   overflow-x: clip;
@@ -102,13 +136,39 @@ a{color:inherit}
  .forum-btn{font-size:.93rem;padding:11px 18px;min-height:44px}
 }
 
-@media (max-width: 740px) {
+@media (max-width: 960px) {
   .intro {
+    --hero-bottom: max(20px, env(safe-area-inset-bottom, 0px));
+    grid-template-rows: 1fr auto auto;
     min-height: 100svh;
-    padding-bottom: max(20px, env(safe-area-inset-bottom, 0px));
+    gap: clamp(16px, 2.5svh, 24px);
+    padding-top: calc(var(--header-height) + clamp(18px, 4.8svh, 45px));
   }
   .hero-copy { width: min(calc(100% - 32px), 36rem); }
+  .forum-date { flex-direction: column; align-items: center; gap: 3px; }
+  .forum-place { color: var(--bronze); font-size: .94em; font-weight: 650; }
+  .forum-place::before { content: none; }
   .hero-copy .hero-actions { flex-wrap: wrap; }
+  .hero-visuals {
+    position: relative;
+    inset: auto;
+    width: min(100%, 660px);
+    height: min(75vw, 36svh, 350px);
+    margin-inline: auto;
+  }
+  .hero-anniversary {
+    top: 5%;
+    right: max(-7vw, -28px);
+    width: min(74vw, 410px);
+    height: 89%;
+    opacity: 1;
+    object-position: right center;
+  }
+  .hero-portrait { left: max(-9vw, -36px); width: min(60vw, 390px); }
+}
+@media (max-width: 640px) and (max-height: 650px) {
+  .intro { gap: 12px; padding-top: calc(var(--header-height) + 14px); }
+  .hero-visuals { height: clamp(100px, calc(100svh - 465px), 185px); }
 }
 @media (max-width: 740px) and (max-height: 530px) {
   .intro { gap: 22px; padding-top: calc(var(--header-height) + 12px); }
