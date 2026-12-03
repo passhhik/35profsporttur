@@ -57,6 +57,7 @@
 .venue-yandex{height:clamp(460px,40vw,556px);overflow:hidden;border-radius:32px;background:var(--venue-surface)}
 .venue-yandex iframe{width:100%;height:100%;display:block;border:0;color-scheme:light}
 .venue-route-info{display:flex;justify-content:center;align-items:center;gap:32px;margin-top:40px}
+.venue-route-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .venue-route-info address{margin:0;color:#716a62;font-style:normal;font-weight:500;font-size:clamp(15px,1.25vw,18px);line-height:1.4}
 .venue-pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:40px;background:#f3eee5;border:1px solid #f3eee5;color:#242625;font:600 16px/1.2 Manrope,Arial,sans-serif;text-align:center;text-decoration:none;transition:background .2s,color .2s}
 .venue-pill:hover{background:#e1d8c6;color:#242625}
@@ -80,3 +81,6 @@
  .venue-route-info{flex-direction:column;gap:15px;text-align:center}.venue-route-info address br{display:none}
 }
 @media(prefers-reduced-motion:reduce){.venue-card,.venue-pill,.venue-card-trigger{transition:none}}
+
+.venue-route-info .venue-pdf{background:transparent;color:var(--venue-ink)}
+.venue-route-info .venue-pdf:hover{background:#e8e3da}

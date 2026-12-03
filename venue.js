@@ -336,7 +336,7 @@ function createGuestMap({scene, zoomIn, zoomOut, onSelect, onReset, initialSelec
 
   const buildings = {
     sok2: {name:'СОК 2', anchor:[1123,324], height:17, labelOffset:[35,-24], ids:[9]},
-    sok3: {name:'СОК 3', entry:[991,278], towards:[1005,293], anchor:[1007,347], height:16, labelOffset:[-32,-15], ids:[10]},
+    sok3: {name:'Гостиница СОК 3', entry:[991,278], towards:[1005,293], anchor:[1007,347], height:16, labelOffset:[-32,-15], ids:[10]},
     winter: {name:'Центр зимних видов спорта', entry:[1293,658], towards:[1271,652], anchor:[1172,661], height:7, labelOffset:[0,34], ids:[22,23,0]}
   };
   // The published plan identifies exterior footprints; indoor activities share their building.
@@ -411,22 +411,41 @@ function createGuestMap({scene, zoomIn, zoomOut, onSelect, onReset, initialSelec
     return {el, point:project(place.point,m,place.height), ...addMapPill(el, place.name, place.width, 28)};
   });
   const checkpoint = PLACES.find(place => place.id === 3);
-  const checkpointPoint = project(checkpoint.marker,m,checkpoint.height);
-  const checkpointWidth = 54;
-  const checkpointLabel = make('g', {
-    class:'map-checkpoint',role:'img','aria-label':'КПП со стороны Соколовской улицы',
-    'pointer-events':'none',visibility:'hidden'
-  }, labels);
-  make('rect',{x:-checkpointWidth/2,y:-13,width:checkpointWidth,height:26,rx:13,
-    fill:'#fcf5e9',stroke:'#a68d6b','stroke-width':1.25},checkpointLabel);
-  const checkpointText = make('text',{x:0,y:0,dy:'.35em','text-anchor':'middle',
-    'font-family':'Manrope, Arial, sans-serif','font-size':14,'font-weight':750,fill:'#312822'},checkpointLabel);
-  checkpointText.textContent = 'КПП';
-  const overview=bounds([...paths.values()].flat().concat([checkpointPoint]));
+  // Parking P1 is immediately west of the checkpoint in the UТЦ site plan.
+  const parkingPoint = [1100,130];
+  const atrium = buildings.sok3;
+  const atriumPoint = project(atrium.entry,m);
+  const atriumTowards = project(atrium.towards,m);
+  const atriumArrow = make('path',{
+    class:'venue-entry-arrow',d:'M0 0 -10 -8 -10 -3 -22 -3 -22 3 -10 3 -10 8Z',
+    fill:'#d33b34',stroke:'#fff','stroke-width':2.5,'stroke-linejoin':'round',
+    'pointer-events':'none','aria-hidden':'true',visibility:'hidden'
+  },labels);
+  function addVisitorMarker(cssClass, text, description, point, w, offsetY) {
+    const el = make('g',{
+      class:cssClass,role:'img','aria-label':description,
+      'pointer-events':'none',visibility:'hidden'
+    },labels);
+    make('rect',{x:-w/2,y:-13,width:w,height:26,rx:13,
+      fill:'#fcf5e9',stroke:'#a68d6b','stroke-width':1.25},el);
+    const label = make('text',{x:0,y:0,dy:'.35em','text-anchor':'middle',
+      'font-family':'Manrope, Arial, sans-serif','font-size':14,'font-weight':750,fill:'#312822'},el);
+    label.textContent = text;
+    return {el,point,w,offsetY};
+  }
+  const visitorMarkers = [
+    addVisitorMarker('map-checkpoint','КПП','КПП со стороны Соколовской улицы',
+      project(checkpoint.marker,m,checkpoint.height),54,0),
+    addVisitorMarker('map-parking','Парковка P1','Парковка P1 рядом с КПП по схеме УТЦ «Новогорск»',
+      project(parkingPoint,m),111,0),
+    addVisitorMarker('map-atrium','Вход в атриум','Вход в атриум со стороны КПП, у СОК 3',
+      atriumPoint,123,-30)
+  ];
+  const overview=bounds([...paths.values()].flat().concat(visitorMarkers.map(({point})=>point)));
   for(const [key, vertices] of paths) byKey.set(key,bounds(vertices));
   for(const [key,b] of Object.entries(buildings)) {
     const control=make('g', {'data-map-label':key,role:'button',tabindex:0,'aria-label':b.name,'aria-pressed':'false'}, labels);
-    const w = key === 'winter' ? 208 : 60;
+    const w = key === 'winter' ? 208 : key === 'sok3' ? 140 : 60;
     const hit = make('rect', {x:-w/2-1,y:-22,width:w+2,height:44,rx:22,fill:'transparent'}, control);
     const pill = addMapPill(control, b.name, w, 32);
     control.addEventListener('click', () => {if(!skipClick) notifySelect(key)});
@@ -472,16 +491,32 @@ function createGuestMap({scene, zoomIn, zoomOut, onSelect, onReset, initialSelec
   function draw() {
     world.setAttribute('transform','translate('+width/2+' '+height/2+') scale('+scale+') translate('+(-cx)+' '+(-cy)+')');
     const positions=[];
-    const [gateX,gateY] = screenAt(checkpointPoint);
-    const showCheckpoint = gateX >= 0 && gateX <= width && gateY >= 0 && gateY <= height;
-    checkpointLabel.setAttribute('visibility',showCheckpoint?'visible':'hidden');
-    if (showCheckpoint) {
-      const x = clamp(gateX,checkpointWidth/2+6,width-checkpointWidth/2-6);
-      const y = clamp(gateY,18,height-18);
-      checkpointLabel.setAttribute('transform',`translate(${x} ${y})`);
-      positions.push({x,y,w:checkpointWidth});
+    const [atriumX,atriumY] = screenAt(atriumPoint);
+    const atriumVisible = atriumX >= 0 && atriumX <= width && atriumY >= 0 && atriumY <= height;
+    atriumArrow.setAttribute('visibility',atriumVisible?'visible':'hidden');
+    if (atriumVisible) {
+      const [tx,ty] = screenAt(atriumTowards);
+      const angle = Math.atan2(ty-atriumY,tx-atriumX);
+      atriumArrow.setAttribute('transform',`translate(${atriumX} ${atriumY}) rotate(${angle*180/Math.PI})`);
+      positions.push({x:atriumX-11*Math.cos(angle),y:atriumY-11*Math.sin(angle),w:26});
     }
-    const place=buildings[selection];
+    for (const {el,point,w,offsetY} of visitorMarkers) {
+      const [ax,ay] = screenAt(point);
+      const visible = ax >= 0 && ax <= width && ay >= 0 && ay <= height;
+      el.setAttribute('visibility',visible?'visible':'hidden');
+      if (!visible) continue;
+      const x = clamp(ax,w/2+6,width-w/2-6);
+      const preferredY = ay+offsetY;
+      const y = [0,-32,32,-64,64].map(dy=>clamp(preferredY+dy,19,height-19))
+        .find(ty=>positions.every(p=>Math.abs(p.x-x)>(p.w+w)/2+5 || Math.abs(p.y-ty)>=31));
+      if (y === undefined) {
+        el.setAttribute('visibility','hidden');
+        continue;
+      }
+      el.setAttribute('transform',`translate(${x} ${y})`);
+      positions.push({x,y,w});
+    }
+    const place=selection==='sok3'?null:buildings[selection];
     entranceLayer.style.display=place?.entry?'':'none';
     if(place?.entry){
       const [x,y]=screenAt(project(place.entry,m));
