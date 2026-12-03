@@ -53,14 +53,16 @@ a{color:inherit}
 .forum-deck{margin-inline:auto;font-weight:500;color:var(--muted);line-height:1.4;font-size:clamp(.875rem,1.111vw,1.2rem)}
 .hero-copy .hero-actions{margin-top:clamp(20px,2.083vw,42px);gap:20px}
 .word-window {
-  --word-gutter: clamp(16px, 2.778vw, 52px);
-  margin-inline: max(var(--word-gutter), env(safe-area-inset-left, 0px)) max(var(--word-gutter), env(safe-area-inset-right, 0px));
+  display: flex;
+  justify-content: center;
+  overflow-x: clip;
   container-type: inline-size;
 }
 .forum-word {
   color: var(--bronze);
-  font: 500 10vw/1 "Cormorant Garamond", Georgia, serif;
-  font-size: 10.35cqi;
+  flex: none;
+  font: 500 10.54vw/1 "Cormorant Garamond", Georgia, serif;
+  font-size: 10.54cqi;
   text-align: center;
   text-box: trim-both cap alphabetic;
   text-transform: uppercase;

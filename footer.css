@@ -2,7 +2,7 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 2.06fr) repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr) minmax(0, .8fr);
   align-content: start;
   column-gap: 20px;
   max-width: 1650px;
@@ -24,11 +24,12 @@
 .footer-brands {
   display: flex;
   align-items: center;
-  gap: clamp(24px, 7.15vw, 103px);
+  gap: clamp(14px, 2vw, 32px);
   align-self: start;
   margin-top: -10px;
 }
 .footer-brands a, .footer-social-links a { display: inline-flex; }
+.footer-brands a { min-width: 0; }
 .footer-brands img { display: block; max-width: 100%; height: auto; }
 .forum-footer h2 {
   margin: 0;
@@ -36,7 +37,25 @@
   font: 600 24px/1.2 Manrope, Arial, sans-serif;
 }
 .forum-footer p { margin: 0; font: 500 16px/1.4 Manrope, Arial, sans-serif; }
-.forum-footer .footer-contact-name { margin: 15px 0 5px; font-size: 18px; }
+.footer-contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+.footer-person {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-block: 12px;
+}
+.footer-person + .footer-person { border-top: 1px solid rgb(41 34 30 / 14%); }
+.footer-person-copy { flex: 1 1 200px; min-width: 0; }
+.footer-person h3 { margin: 0; font: 700 16px/1.4 Manrope, Arial, sans-serif; }
+.forum-footer .footer-contact-name { margin-top: 2px; }
+.footer-person .footer-actions { margin-top: 0; }
+.forum-footer .footer-person .footer-note { font-size: 14px; }
 .forum-footer .footer-note { color: #6f675f; }
 .footer-social .footer-note { margin-top: 5px; }
 .footer-actions, .footer-social-links {
@@ -75,7 +94,7 @@
   line-height: 1.4;
 }
 @media (max-width: 1000px) {
-  .forum-footer { grid-template-columns: 1fr 1.1fr 1fr; gap: 20px; }
+  .forum-footer { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, .9fr); gap: 20px; }
   .footer-brands { gap: 22px; flex-wrap: wrap; }
   .footer-brands a:first-child { width: min(160px, 62%); }
   .footer-brands a:nth-child(2) { width: 54px; }
@@ -83,7 +102,7 @@
   .footer-actions a { padding-inline: 16px; }
 }
 @media (max-width: 740px) {
-  .forum-footer { grid-template-columns: 1fr 1fr; row-gap: 30px; padding: 32px 22px 88px; }
+  .forum-footer { grid-template-columns: 1.3fr 1fr; row-gap: 30px; padding: 32px 22px 88px; }
   .footer-brands { grid-column: 1/-1; margin: 0; gap: 38px; }
   .footer-landscape { left: -48%; width: 145%; max-width: none; bottom: 0; }
   .forum-footer small { left: 22px; bottom: 22px; }
@@ -91,6 +110,8 @@
 @media (max-width: 510px) {
   .forum-footer { grid-template-columns: 1fr; }
   .footer-brands { grid-column: auto; }
+  .footer-person { display: grid; gap: 6px; }
+  .footer-person .footer-actions { margin-top: 6px; }
   .footer-actions { gap: 12px; }
   .footer-actions a { padding-inline: 22px; }
   .forum-footer h2 { font-size: 21px; }

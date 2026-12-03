@@ -84,6 +84,3 @@
 
 .venue-route-info .venue-pdf{background:transparent;color:var(--venue-ink)}
 .venue-route-info .venue-pdf:hover{background:#e8e3da}
-
-.venue-walking{max-width:660px;margin:22px auto 0;color:#5e554b;font-size:15px;line-height:1.55}
-.venue-walking a{color:inherit;text-underline-offset:3px}
