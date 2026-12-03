@@ -335,7 +335,7 @@ function createGuestMap({scene, zoomIn, zoomOut, onSelect, onReset, initialSelec
   ]) gradient('ng-wall-'+tag,[['0%',top],['100%',bottom]]);
 
   const buildings = {
-    sok2: {name:'СОК 2', anchor:[1123,324], height:17, labelOffset:[35,-24], ids:[9]},
+    sok2: {name:'СОК 2 · Атриум', anchor:[1123,324], height:17, labelOffset:[35,-24], ids:[9]},
     sok3: {name:'Гостиница СОК 3', entry:[991,278], towards:[1005,293], anchor:[1007,347], height:16, labelOffset:[-32,-15], ids:[10]},
     winter: {name:'Центр зимних видов спорта', entry:[1293,658], towards:[1271,652], anchor:[1172,661], height:7, labelOffset:[0,34], ids:[22,23,0]}
   };
@@ -411,17 +411,23 @@ function createGuestMap({scene, zoomIn, zoomOut, onSelect, onReset, initialSelec
     return {el, point:project(place.point,m,place.height), ...addMapPill(el, place.name, place.width, 28)};
   });
   const checkpoint = PLACES.find(place => place.id === 3);
-  // Parking P1 is immediately west of the checkpoint in the UТЦ site plan.
+  // Parking P1 is immediately west of the checkpoint in the official site plan.
   const parkingPoint = [1100,130];
-  const atrium = buildings.sok3;
-  const atriumPoint = project(atrium.entry,m);
-  const atriumTowards = project(atrium.towards,m);
-  const atriumArrow = make('path',{
-    class:'venue-entry-arrow',d:'M0 0 -10 -8 -10 -3 -22 -3 -22 3 -10 3 -10 8Z',
-    fill:'#d33b34',stroke:'#fff','stroke-width':2.5,'stroke-linejoin':'round',
-    'pointer-events':'none','aria-hidden':'true',visibility:'hidden'
-  },labels);
-  function addVisitorMarker(cssClass, text, description, point, w, offsetY) {
+  // Public approach from the stop on the north side of Sokolovskaya Street via the marked crossing east of the gate.
+  // Ground positions follow the site plan; the crossing was checked against the Yandex panorama.
+  const arrivalStop = [1194,116];
+  const pedestrianRoute = [arrivalStop,[1243,129],[1237,150],[1203,142],[1196,162]];
+  make('polyline',{
+    points:points(pedestrianRoute),fill:'none',stroke:'#fff9ed','stroke-width':7,
+    'stroke-linecap':'round','stroke-linejoin':'round','vector-effect':'non-scaling-stroke'
+  },ground);
+  make('polyline',{
+    points:points(pedestrianRoute),fill:'none',stroke:'#7d5838','stroke-width':3,
+    'stroke-dasharray':'4 4','stroke-linecap':'round','stroke-linejoin':'round','vector-effect':'non-scaling-stroke'
+  },ground);
+  make('circle',{cx:arrivalStop[0],cy:arrivalStop[1],r:5,fill:'#7d5838',stroke:'#fff9ed',
+    'stroke-width':2,'vector-effect':'non-scaling-stroke'},ground);
+  function addVisitorMarker(cssClass, text, description, point, w, offsetY, offsetX = 0) {
     const el = make('g',{
       class:cssClass,role:'img','aria-label':description,
       'pointer-events':'none',visibility:'hidden'
@@ -431,21 +437,23 @@ function createGuestMap({scene, zoomIn, zoomOut, onSelect, onReset, initialSelec
     const label = make('text',{x:0,y:0,dy:'.35em','text-anchor':'middle',
       'font-family':'Manrope, Arial, sans-serif','font-size':14,'font-weight':750,fill:'#312822'},el);
     label.textContent = text;
-    return {el,point,w,offsetY};
+    return {el,point,w,offsetY,offsetX};
   }
   const visitorMarkers = [
     addVisitorMarker('map-checkpoint','КПП','КПП со стороны Соколовской улицы',
       project(checkpoint.marker,m,checkpoint.height),54,0),
     addVisitorMarker('map-parking','Парковка P1','Парковка P1 рядом с КПП по схеме УТЦ «Новогорск»',
       project(parkingPoint,m),111,0),
-    addVisitorMarker('map-atrium','Вход в атриум','Вход в атриум со стороны КПП, у СОК 3',
-      atriumPoint,123,-30)
+    addVisitorMarker('map-stop','Остановка «Городок»','Остановка «Городок» на противоположной от КПП стороне улицы',
+      project(arrivalStop,m),176,-35),
+    addVisitorMarker('map-crossing','Переход','Пешеходный переход через Соколовскую улицу',
+      project([1240,139],m),84,30,56)
   ];
   const overview=bounds([...paths.values()].flat().concat(visitorMarkers.map(({point})=>point)));
   for(const [key, vertices] of paths) byKey.set(key,bounds(vertices));
   for(const [key,b] of Object.entries(buildings)) {
     const control=make('g', {'data-map-label':key,role:'button',tabindex:0,'aria-label':b.name,'aria-pressed':'false'}, labels);
-    const w = key === 'winter' ? 208 : key === 'sok3' ? 140 : 60;
+    const w = key === 'winter' ? 208 : (key === 'sok2' || key === 'sok3') ? 140 : 60;
     const hit = make('rect', {x:-w/2-1,y:-22,width:w+2,height:44,rx:22,fill:'transparent'}, control);
     const pill = addMapPill(control, b.name, w, 32);
     control.addEventListener('click', () => {if(!skipClick) notifySelect(key)});
@@ -491,21 +499,12 @@ function createGuestMap({scene, zoomIn, zoomOut, onSelect, onReset, initialSelec
   function draw() {
     world.setAttribute('transform','translate('+width/2+' '+height/2+') scale('+scale+') translate('+(-cx)+' '+(-cy)+')');
     const positions=[];
-    const [atriumX,atriumY] = screenAt(atriumPoint);
-    const atriumVisible = atriumX >= 0 && atriumX <= width && atriumY >= 0 && atriumY <= height;
-    atriumArrow.setAttribute('visibility',atriumVisible?'visible':'hidden');
-    if (atriumVisible) {
-      const [tx,ty] = screenAt(atriumTowards);
-      const angle = Math.atan2(ty-atriumY,tx-atriumX);
-      atriumArrow.setAttribute('transform',`translate(${atriumX} ${atriumY}) rotate(${angle*180/Math.PI})`);
-      positions.push({x:atriumX-11*Math.cos(angle),y:atriumY-11*Math.sin(angle),w:26});
-    }
-    for (const {el,point,w,offsetY} of visitorMarkers) {
+    for (const {el,point,w,offsetY,offsetX} of visitorMarkers) {
       const [ax,ay] = screenAt(point);
       const visible = ax >= 0 && ax <= width && ay >= 0 && ay <= height;
       el.setAttribute('visibility',visible?'visible':'hidden');
       if (!visible) continue;
-      const x = clamp(ax,w/2+6,width-w/2-6);
+      const x = clamp(ax+offsetX,w/2+6,width-w/2-6);
       const preferredY = ay+offsetY;
       const y = [0,-32,32,-64,64].map(dy=>clamp(preferredY+dy,19,height-19))
         .find(ty=>positions.every(p=>Math.abs(p.x-x)>(p.w+w)/2+5 || Math.abs(p.y-ty)>=31));
@@ -516,7 +515,7 @@ function createGuestMap({scene, zoomIn, zoomOut, onSelect, onReset, initialSelec
       el.setAttribute('transform',`translate(${x} ${y})`);
       positions.push({x,y,w});
     }
-    const place=selection==='sok3'?null:buildings[selection];
+    const place=buildings[selection];
     entranceLayer.style.display=place?.entry?'':'none';
     if(place?.entry){
       const [x,y]=screenAt(project(place.entry,m));
