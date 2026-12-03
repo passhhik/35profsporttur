@@ -2,13 +2,13 @@
   --programme-ink: #29221e;
   --programme-dim: #706c68;
   --programme-surface: rgb(41 34 30 / 5%);
-  padding: clamp(54px, 5.56vw, 80px) 24px;
+  padding: clamp(54px, 5.56vw, 80px) 40px;
   background: #f3eee5;
   color: var(--programme-ink);
   font-family: "Manrope", sans-serif;
 }
 .programme-section *, .programme-section *::before, .programme-section *::after { box-sizing: border-box; }
-.programme-inner { width: min(100%, 800px); margin-inline: auto; }
+.programme-inner { max-width: 1128px; margin-inline: auto; }
 #programme-heading {
   margin: 0;
   font: 500 clamp(30px, 3vw, 40px)/1 "Manrope", sans-serif;
@@ -67,8 +67,6 @@
   white-space: nowrap;
 }
 .programme-panel {
-  width: min(100%, 560px);
-  margin-inline: auto;
   outline-offset: 10px;
 }
 .programme-panel[hidden] { display: none !important; }
@@ -176,7 +174,6 @@
 .programme-pagination button:hover:enabled { background: rgb(41 34 30 / 11%); }
 .programme-section :focus-visible { outline: 2px solid #655548; outline-offset: 4px; }
 @media (max-width: 600px) {
-  .programme-section { padding-inline: 16px; }
   #programme-heading { max-width: 13em; margin-inline: auto; font-size: clamp(26px, 6vw, 32px); text-wrap: balance; }
   .programme-tabs { gap: 5px; }
   .programme-day { border-radius: 17px; }
@@ -191,3 +188,26 @@
   .programme-day, .programme-day::before { transition: none; }
   .programme-panel.is-entering { animation: none; }
 }
+
+@media (min-width: 821px) {
+  .programme-row {
+    grid-template-columns: minmax(111px, 12%) minmax(0, 1fr);
+    align-items: start;
+  }
+  .programme-time { text-align: left; }
+  .programme-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(225px, 28%);
+    column-gap: clamp(18px, 3vw, 40px);
+    align-items: start;
+  }
+  .programme-details h3 { grid-area: 1 / 1; }
+  .programme-details p { grid-area: 2 / 1; }
+  .programme-details .programme-location {
+    grid-area: 1 / 2 / span 2;
+    justify-self: end;
+    margin-bottom: 0;
+  }
+}
+@media (max-width: 820px) { .programme-section { padding-inline: 16px; } }
+@media (max-width: 640px) { .programme-section { padding-inline: 13px; } }
