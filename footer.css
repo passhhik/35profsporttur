@@ -68,19 +68,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 10px 23px;
-  border: 1px solid #242625;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid rgb(41 34 30 / 17%);
   border-radius: 32px;
-  background: #242625;
-  color: #f3eee5;
-  font: 600 16px/1.2 Manrope, Arial, sans-serif;
+  background: rgb(41 34 30 / 3%);
+  color: #53493f;
+  font: 600 14px/1.2 Manrope, Arial, sans-serif;
   text-decoration: none;
 }
-.footer-actions a.footer-phone { padding-inline: 17px; white-space: nowrap; }
-.footer-actions a:hover { background: #49403a; }
-.footer-actions .footer-action-outline { color: #242625; background: transparent; }
-.footer-actions .footer-action-outline:hover { background: rgba(41,34,30,.07); }
+.footer-actions a:hover { background: rgb(41 34 30 / 9%); }
 .footer-social-links { gap: 10px; margin-top: 15px; }
 .footer-social-links a { border-radius: 100%; }
 .footer-social-links a:hover { background: rgba(41,34,30,.08); }
@@ -99,7 +96,6 @@
   .footer-brands a:first-child { width: min(160px, 62%); }
   .footer-brands a:nth-child(2) { width: 54px; }
   .footer-actions { gap: 8px; }
-  .footer-actions a { padding-inline: 16px; }
 }
 @media (max-width: 740px) {
   .forum-footer { grid-template-columns: 1.3fr 1fr; row-gap: 30px; padding: 32px 22px 88px; }
@@ -113,6 +109,5 @@
   .footer-person { display: grid; gap: 6px; }
   .footer-person .footer-actions { margin-top: 6px; }
   .footer-actions { gap: 12px; }
-  .footer-actions a { padding-inline: 22px; }
   .forum-footer h2 { font-size: 21px; }
 }
