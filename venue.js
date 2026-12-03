@@ -410,7 +410,19 @@ function createGuestMap({scene, zoomIn, zoomOut, onSelect, onReset, initialSelec
     const el = make('g', {class:'map-context-pill'}, contextLabels);
     return {el, point:project(place.point,m,place.height), ...addMapPill(el, place.name, place.width, 28)};
   });
-  const overview=bounds([...paths.values()].flat());
+  const checkpoint = PLACES.find(place => place.id === 3);
+  const checkpointPoint = project(checkpoint.marker,m,checkpoint.height);
+  const checkpointWidth = 54;
+  const checkpointLabel = make('g', {
+    class:'map-checkpoint',role:'img','aria-label':'КПП со стороны Соколовской улицы',
+    'pointer-events':'none',visibility:'hidden'
+  }, labels);
+  make('rect',{x:-checkpointWidth/2,y:-13,width:checkpointWidth,height:26,rx:13,
+    fill:'#fcf5e9',stroke:'#a68d6b','stroke-width':1.25},checkpointLabel);
+  const checkpointText = make('text',{x:0,y:0,dy:'.35em','text-anchor':'middle',
+    'font-family':'Manrope, Arial, sans-serif','font-size':14,'font-weight':750,fill:'#312822'},checkpointLabel);
+  checkpointText.textContent = 'КПП';
+  const overview=bounds([...paths.values()].flat().concat([checkpointPoint]));
   for(const [key, vertices] of paths) byKey.set(key,bounds(vertices));
   for(const [key,b] of Object.entries(buildings)) {
     const control=make('g', {'data-map-label':key,role:'button',tabindex:0,'aria-label':b.name,'aria-pressed':'false'}, labels);
@@ -460,6 +472,15 @@ function createGuestMap({scene, zoomIn, zoomOut, onSelect, onReset, initialSelec
   function draw() {
     world.setAttribute('transform','translate('+width/2+' '+height/2+') scale('+scale+') translate('+(-cx)+' '+(-cy)+')');
     const positions=[];
+    const [gateX,gateY] = screenAt(checkpointPoint);
+    const showCheckpoint = gateX >= 0 && gateX <= width && gateY >= 0 && gateY <= height;
+    checkpointLabel.setAttribute('visibility',showCheckpoint?'visible':'hidden');
+    if (showCheckpoint) {
+      const x = clamp(gateX,checkpointWidth/2+6,width-checkpointWidth/2-6);
+      const y = clamp(gateY,18,height-18);
+      checkpointLabel.setAttribute('transform',`translate(${x} ${y})`);
+      positions.push({x,y,w:checkpointWidth});
+    }
     const place=buildings[selection];
     entranceLayer.style.display=place?.entry?'':'none';
     if(place?.entry){
