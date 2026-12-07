@@ -405,7 +405,9 @@ function createGuestMap({scene, zoomIn, zoomOut, onSelect, onReset, initialSelec
   // Landmarks give context without taking priority over the three navigable venues.
   const context = [
     {name:'Ледовый манеж',point:[994,484],height:10,width:128},
-    {name:'Футбольное поле',point:[846,466],height:0,width:138}
+    {name:'Футбольное поле',point:[846,466],height:0,width:138},
+    // Квадрат на крыше северного корпуса СОК 2
+    {name:'Атриум',point:[1107,225],height:6,width:80}
   ].map(place => {
     const el = make('g', {class:'map-context-pill'}, contextLabels);
     return {el, point:project(place.point,m,place.height), ...addMapPill(el, place.name, place.width, 28)};
