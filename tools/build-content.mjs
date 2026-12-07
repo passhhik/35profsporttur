@@ -17,8 +17,9 @@ function plain(value) {
     .replace(/(?<![.…])\.$/, '')
     .replace(/№ /g, '№ ');
 }
+// Каждая строка — отдельный блок, поэтому точка убирается в конце каждой строки
 function text(value, lineBreak = '<br>') {
-  return plain(value).split('\n').map(line => escape(line.trim())).join(lineBreak).replace(/ /g, '&nbsp;');
+  return plain(value).split('\n').map(line => escape(line.trim().replace(/(?<![.…])\.$/, ''))).join(lineBreak).replace(/ /g, '&nbsp;');
 }
 function attr(value) {
   return escape(plain(value).replace(/\s*\n\s*/g, ' ')).replace(/ /g, '&nbsp;');
