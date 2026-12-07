@@ -1,0 +1,117 @@
+# Настройки админки Pages CMS (https://app.pagescms.org)
+# Все тексты сайта лежат в content/site.json. После сохранения в админке
+# GitHub сам переносит их в index.html и обновляет сайт за 1–2 минуты.
+content:
+  - name: site
+    label: Тексты сайта
+    type: file
+    path: content/site.json
+    fields:
+      - name: hero
+        label: Первый экран
+        type: object
+        fields:
+          - { name: date, label: Даты, type: string }
+          - { name: place, label: Место, type: string }
+          - name: title
+            label: Заголовок
+            type: text
+            description: Новая строка в поле — перенос строки на сайте
+          - { name: deck, label: Подзаголовок, type: text }
+
+      - name: programme
+        label: Программа
+        type: object
+        fields:
+          - { name: heading, label: Заголовок раздела, type: string }
+          - name: days
+            label: Дни
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{weekday}, {date}'
+            fields:
+              - { name: weekday, label: День недели, type: string }
+              - { name: date, label: Дата, type: string, description: 'Например: 10 декабря' }
+              - name: events
+                label: Пункты программы
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{time} — {title}'
+                fields:
+                  - { name: time, label: Время, type: string, description: 'Например: 10:00–12:15, С 15:00 или До 12:00' }
+                  - { name: title, label: Название, type: text }
+                  - { name: text, label: Описание, type: text, description: 'Можно оставить пустым' }
+                  - { name: place, label: 'Место (плашка над названием)', type: string, description: 'Например: Атриум, 2-й этаж. Пусто — без плашки' }
+                  - name: map
+                    label: Ссылка с плашки на карточку объекта
+                    type: select
+                    options:
+                      values:
+                        - { value: none, label: Без ссылки }
+                        - { value: sok2, label: СОК 2 }
+                        - { value: sok3, label: СОК 3 }
+                        - { value: winter, label: Центр зимних видов спорта }
+
+      - name: venues
+        label: Карта пространства
+        type: object
+        fields:
+          - name: cards
+            label: Карточки объектов
+            type: object
+            description: Карточки связаны с фото и картой, поэтому их нельзя добавлять или удалять — только править текст
+            list:
+              min: 3
+              max: 3
+              collapsible:
+                collapsed: true
+                summary: '{name}'
+            fields:
+              - { name: id, label: Код, type: string, hidden: true }
+              - { name: name, label: Название, type: string }
+              - { name: tags, label: Плашки, type: string, list: true }
+              - name: descriptions
+                label: Абзацы описания
+                type: text
+                list: true
+                description: Новая строка в поле — перенос строки на сайте
+          - { name: note, label: Примечание под карточками, type: text }
+
+      - { name: address, label: 'Адрес (раздел «Как проехать?»)', type: text, description: 'Новая строка в поле — перенос строки на сайте' }
+
+      - name: contacts
+        label: Контакты
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{topic} {name}'
+        fields:
+          - { name: topic, label: Тема, type: string, description: 'Например: Питание, размещение, досуг:' }
+          - { name: name, label: ФИО, type: string }
+          - { name: phone, label: 'Телефон для кнопки «Позвонить»', type: string, description: 'Можно в любом виде, например +7 968 797-71-29' }
+          - { name: chat, label: 'Ссылка для кнопки «Написать»', type: string }
+
+      - name: history
+        label: История (слайдер)
+        type: object
+        description: Годы связаны с фотографиями, поэтому их нельзя добавлять или удалять — только править текст
+        list:
+          min: 7
+          max: 7
+          collapsible:
+            collapsed: true
+            summary: '{year}'
+        fields:
+          - { name: year, label: Год, type: string, readonly: true }
+          - { name: text, label: Текст, type: text }
+          - { name: width, label: Ширина текста, type: string, hidden: true }
+          - { name: photo_caption, label: Подпись к фото, type: string }
+          - { name: photo_place, label: Место и дата фото, type: string }
+          - { name: photo_description, label: Описание фото для незрячих, type: text }
+          - { name: photo_source, label: Источник фото, type: string }
+          - { name: photo_link, label: Ссылка на источник, type: string }
