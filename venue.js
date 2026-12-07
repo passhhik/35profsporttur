@@ -335,7 +335,7 @@ function createGuestMap({scene, zoomIn, zoomOut, onSelect, onReset, initialSelec
   ]) gradient('ng-wall-'+tag,[['0%',top],['100%',bottom]]);
 
   const buildings = {
-    sok2: {name:'СОК 2 · Атриум', anchor:[1123,324], height:17, labelOffset:[35,-24], ids:[9]},
+    sok2: {name:'СОК 2', anchor:[1123,324], height:17, labelOffset:[35,-24], ids:[9]},
     sok3: {name:'Гостиница СОК 3', entry:[991,278], towards:[1005,293], anchor:[1007,347], height:16, labelOffset:[-32,-15], ids:[10]},
     winter: {name:'Центр зимних видов спорта', entry:[1293,658], towards:[1271,652], anchor:[1172,661], height:7, labelOffset:[0,34], ids:[22,23,0]}
   };
