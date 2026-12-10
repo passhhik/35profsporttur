@@ -335,7 +335,7 @@ function createGuestMap({scene, zoomIn, zoomOut, onSelect, onReset, initialSelec
   ]) gradient('ng-wall-'+tag,[['0%',top],['100%',bottom]]);
 
   const buildings = {
-    sok2: {name:'СОК 2', anchor:[1123,324], height:17, labelOffset:[35,-24], ids:[9]},
+    sok2: {name:'СОК 2', anchor:[1123,324], height:17, labelOffset:[-34,22], ids:[9]},
     sok3: {name:'Гостиница СОК 3', entry:[991,278], towards:[1005,293], anchor:[1007,347], height:16, labelOffset:[-32,-15], ids:[10]},
     winter: {name:'Центр зимних видов спорта', entry:[1293,658], towards:[1271,652], anchor:[1172,661], height:7, labelOffset:[0,34], ids:[22,23,0]}
   };
@@ -441,7 +441,15 @@ function createGuestMap({scene, zoomIn, zoomOut, onSelect, onReset, initialSelec
     label.textContent = text;
     return {el,point,w,offsetY,offsetX};
   }
+  const smokingPoint = project([1222,303],m);
+  const basket = make('g',{class:'map-smoking',role:'img','aria-label':'Место для курения'},labels);
+  make('title',{},basket).textContent = 'Место для курения';
+  make('path',{d:'M-6 -10 H6 L4.5 5 Q0 8 -4.5 5Z',fill:'#847762',stroke:'#514a40','stroke-width':1.3},basket);
+  make('path',{d:'M-3 -7 L-2 3 M0 -7 V4 M3 -7 L2 3',fill:'none',stroke:'#d6c9b1','stroke-width':1.2},basket);
+  make('ellipse',{cx:0,cy:-10,rx:6.5,ry:2.5,fill:'#514a40',stroke:'#bdae96','stroke-width':1.4},basket);
   const visitorMarkers = [
+    addVisitorMarker('map-central-entry','Центральный вход','Центральный вход в СОК 2',
+      project(buildings.sok2.anchor,m,buildings.sok2.height),150,-24,35),
     addVisitorMarker('map-checkpoint','КПП','КПП со стороны Соколовской улицы',
       project(checkpoint.marker,m,checkpoint.height),54,0),
     addVisitorMarker('map-parking','Парковка P1','Парковка P1 рядом с КПП по схеме УТЦ «Новогорск»',
@@ -455,7 +463,7 @@ function createGuestMap({scene, zoomIn, zoomOut, onSelect, onReset, initialSelec
   for(const [key, vertices] of paths) byKey.set(key,bounds(vertices));
   for(const [key,b] of Object.entries(buildings)) {
     const control=make('g', {'data-map-label':key,role:'button',tabindex:0,'aria-label':b.name,'aria-pressed':'false'}, labels);
-    const w = key === 'winter' ? 208 : (key === 'sok2' || key === 'sok3') ? 140 : 60;
+    const w = key === 'winter' ? 208 : key === 'sok2' ? 76 : 140;
     const hit = make('rect', {x:-w/2-1,y:-22,width:w+2,height:44,rx:22,fill:'transparent'}, control);
     const pill = addMapPill(control, b.name, w, 32);
     control.addEventListener('click', () => {if(!skipClick) notifySelect(key)});
@@ -500,7 +508,9 @@ function createGuestMap({scene, zoomIn, zoomOut, onSelect, onReset, initialSelec
   }
   function draw() {
     world.setAttribute('transform','translate('+width/2+' '+height/2+') scale('+scale+') translate('+(-cx)+' '+(-cy)+')');
-    const positions=[];
+    const [bx,by]=screenAt(smokingPoint);
+    basket.setAttribute('transform',`translate(${bx} ${by})`);
+    const positions=[{x:bx,y:by-3,w:14}];
     for (const {el,point,w,offsetY,offsetX} of visitorMarkers) {
       const [ax,ay] = screenAt(point);
       const visible = ax >= 0 && ax <= width && ay >= 0 && ay <= height;
